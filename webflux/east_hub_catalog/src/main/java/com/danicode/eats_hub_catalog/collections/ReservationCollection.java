@@ -22,7 +22,7 @@ public class ReservationCollection {
     private UUID id;
 
     @Indexed
-    private String reservationId;
+    private String restaurantId;
 
     private String customerId;
 
