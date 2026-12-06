@@ -26,6 +26,11 @@ public class RestaurantCatalogServiceImpl implements RestaurantCatalogService {
     }
 
     @Override
+    public Flux<RestaurantCollection> readAllRestaurants() {
+        return repository.findAll();
+    }
+
+    @Override
     public Flux<RestaurantCollection> readByCuisineType(String cuisineType) {
         return this.repository.findByCuisineType(cuisineType)
                 .doOnSubscribe(subscription -> log.info("Init search with param: {}", cuisineType))

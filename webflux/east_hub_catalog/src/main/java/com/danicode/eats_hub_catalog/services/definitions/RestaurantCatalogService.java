@@ -8,6 +8,8 @@ import java.util.List;
 
 public interface RestaurantCatalogService {
 
+    Flux<RestaurantCollection> readAllRestaurants();
+
     Flux<RestaurantCollection> readByCuisineType(String cuisineType);
 
     Flux<RestaurantCollection> readByName(String name);
