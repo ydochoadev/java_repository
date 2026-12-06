@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
 
 import java.util.List;
 
@@ -43,12 +44,12 @@ public class RestaurantCatalogServiceImpl implements RestaurantCatalogService {
     }
 
     @Override
-    public Flux<RestaurantCollection> readByName(String name) {
+    public Mono<RestaurantCollection> readByName(String name) {
         return this.repository.findByNameStartingWithIgnoreCase(name)
                 .doOnSubscribe(subscription -> log.info("Init search start with param: {}", name))
-                .doOnComplete(() -> log.info("Search finish with param: {}", name)).onErrorResume(throwable -> {
+                .onErrorResume(throwable -> {
                     log.error(throwable.getMessage(), throwable.getMessage());
-                    return Flux.empty();
+                    return Mono.empty();
                 });
     }
 
