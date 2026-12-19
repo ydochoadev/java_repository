@@ -6,6 +6,7 @@ import com.danicode.eats_hub_catalog.exceptions.ResourceNotFoundException;
 import com.danicode.eats_hub_catalog.repositories.ReservationRepository;
 import com.danicode.eats_hub_catalog.repositories.RestaurantRepository;
 import com.danicode.eats_hub_catalog.services.definitions.ReservationCrudService;
+import com.danicode.eats_hub_catalog.validators.ReservationValidator;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -13,6 +14,7 @@ import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -23,12 +25,19 @@ public class ReservationCrudServiceImpl implements ReservationCrudService {
     private static final Logger log = LoggerFactory.getLogger(ReservationCrudServiceImpl.class);
     private final ReservationRepository reservationRepository;
     private final RestaurantRepository restaurantRepository;
+    private final ReservationValidator reservationValidator;
 
     @Override
     public Mono<ReservationCollection> createReservation(ReservationCollection reservation) {
-        return this.restaurantRepository.findById(UUID.fromString(reservation.getRestaurantId()))
-                .switchIfEmpty(Mono.error(new ResourceNotFoundException("Restaurant not found")))
-                // Combina 2 flujos
+        final var validations = List.of(
+                this.reservationValidator.validateRestauranteNotClosed(),
+                this.reservationValidator.validateAvailability());
+        return this.reservationValidator.applyValidations(reservation, validations)
+                // si las validaciones son correctas, busca el restaurante
+                .then(
+                        this.restaurantRepository.findById(UUID.fromString(reservation.getRestaurantId()))
+                                .switchIfEmpty(Mono.error(new ResourceNotFoundException("Restaurant not found")))
+                )
                 .flatMap(restaurant -> {
                     if (Objects.isNull(reservation.getStatus())) {
                         reservation.setStatus(ReservationStatusEnum.PENDING);
