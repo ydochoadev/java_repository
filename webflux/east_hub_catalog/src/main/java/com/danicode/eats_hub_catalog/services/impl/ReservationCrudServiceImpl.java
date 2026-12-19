@@ -71,11 +71,19 @@ public class ReservationCrudServiceImpl implements ReservationCrudService {
 
     @Override
     public Mono<ReservationCollection> updateReservation(UUID id, ReservationCollection reservation) {
+        final var validations = List.of(
+                this.reservationValidator.validateRestauranteNotClosed());
         // Existe la reservación
         return this.reservationRepository.findById(id)
                 .switchIfEmpty(Mono.error(new ResourceNotFoundException("Restaurant not found")))
                 .flatMap(existingReservation -> {
                     log.info("Updating reservation with ID: {}", existingReservation.getId());
+                    reservation.setRestaurantId(existingReservation.getRestaurantId());
+                    return this.reservationValidator.applyValidations(reservation, validations)
+                            .thenReturn(existingReservation);
+
+                })
+                .flatMap(existingReservation -> {
                     existingReservation.setStatus(reservation.getStatus());
                     existingReservation.setNotes(reservation.getNotes());
                     existingReservation.setDate(reservation.getDate());
