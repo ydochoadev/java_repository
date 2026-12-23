@@ -38,8 +38,16 @@ public interface ReservationMapper {
         return requests.map(this::toCollection);
     }
 
-    default Mono<ReservationCollection> toCollectionFlux(Mono<ReservationRequest> request) {
+    default Mono<ReservationCollection> toCollectionMono(Mono<ReservationRequest> request) {
         return request.map(this::toCollection);
+    }
+
+    default String extractDate(String dataTime) {
+        return dataTime.split(",")[0];
+    }
+
+    default String extractTime(String dataTime) {
+        return dataTime.split(",")[1];
     }
 
     @AfterMapping
