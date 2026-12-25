@@ -42,14 +42,6 @@ public interface ReservationMapper {
         return request.map(this::toCollection);
     }
 
-    default String extractDate(String dataTime) {
-        return dataTime.split(",")[0];
-    }
-
-    default String extractTime(String dataTime) {
-        return dataTime.split(",")[1];
-    }
-
     @AfterMapping
     default void splitDateTime(ReservationRequest request, @MappingTarget ReservationCollection collection) {
         if (Objects.nonNull(request.getDateTime()) && request.getDateTime().contains(",")) {
