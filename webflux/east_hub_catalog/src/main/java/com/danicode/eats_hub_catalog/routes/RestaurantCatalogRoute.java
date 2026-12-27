@@ -22,7 +22,7 @@ public class RestaurantCatalogRoute {
                     if (request.queryParam("cousinType").isPresent()) {
                         return restaurantCatalogHandler.getRestaurantByCousinType(request);
                     }
-                    if (request.queryParam("min").isPresent() && request.queryParam("max").isPresent()) {
+                    if (request.queryParam("prices").isPresent()) {
                         return restaurantCatalogHandler.getRestaurantsBetweenPrice(request);
                     }
                     if (request.queryParam("city").isPresent()) {
