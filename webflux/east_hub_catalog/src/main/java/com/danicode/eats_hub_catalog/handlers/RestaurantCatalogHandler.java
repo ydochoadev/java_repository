@@ -51,9 +51,9 @@ public class RestaurantCatalogHandler {
     }
 
     public Mono<ServerResponse> getRestaurantsBetweenPrice(ServerRequest serverRequest) {
-        final String cousinTypes = serverRequest.queryParam("cousinType").orElse(null); // EXPENSIVE, CHEAP...
-        if (Objects.isNull(cousinTypes)) return ServerResponse.badRequest().bodyValue("cousinType is required");
-        final List<PriceEnum> typeList = Arrays.stream(cousinTypes.split(","))
+        final String prices = serverRequest.queryParam("prices").orElse(null); // EXPENSIVE, CHEAP...
+        if (Objects.isNull(prices)) return ServerResponse.badRequest().bodyValue("prices is required");
+        final List<PriceEnum> typeList = Arrays.stream(prices.split(","))
                 .map(String::trim)
                 .map(String::toUpperCase)
                 .map(PriceEnum::valueOf)
