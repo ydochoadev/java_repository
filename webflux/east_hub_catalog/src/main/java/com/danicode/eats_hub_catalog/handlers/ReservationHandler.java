@@ -30,12 +30,13 @@ public class ReservationHandler {
                 .flatMap(this.reactiveValidator::validate)
                 .flatMap(this.reservationBusinessService::createReservation)
                 .flatMap(id ->
-                        ServerResponse.created(URI.create("/reservations/" + id))
+                        ServerResponse
+                                .created(URI.create("/reservation/" + id))
                                 .contentType(MediaType.APPLICATION_JSON)
-                                .bodyValue(Map.of("Resource", "/reservations/" + id))
-                )
-                .doOnSuccess(serverResponse -> logger.info("Reservation created: " + serverResponse))
-                .doOnError(throwable -> logger.warning("Could not create reservation: " + throwable.getMessage()));
+                                .bodyValue(Map.of("Resource", "/reservation/" + id)))
+                .doOnSuccess(response -> logger.info("Reservation created: " + response))
+                .doOnError(error -> logger.warning("Error while creating reservation with error: " + error.getMessage()));
+
     }
 
     public Mono<ServerResponse> getReservationById(ServerRequest serverRequest) {

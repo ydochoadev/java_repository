@@ -11,7 +11,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 import reactor.core.publisher.Mono;
 
-import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Objects;
@@ -70,8 +70,8 @@ public class ReservationValidator {
                 return true;
             }
 
-            LocalDateTime closeTime = LocalDateTime.parse(restaurant.getCloseAt(), DateTimeFormatter.ofPattern("HH:mm"));
-            LocalDateTime reservationLocalTime = LocalDateTime.parse(reservationTime, DateTimeFormatter.ofPattern("HH:mm"));
+            LocalTime closeTime = LocalTime.parse(restaurant.getCloseAt(), DateTimeFormatter.ofPattern("HH:mm"));
+            LocalTime reservationLocalTime = LocalTime.parse(reservationTime, DateTimeFormatter.ofPattern("HH:mm"));
 
             return reservationLocalTime.isAfter(closeTime);
         } catch (Exception e) {

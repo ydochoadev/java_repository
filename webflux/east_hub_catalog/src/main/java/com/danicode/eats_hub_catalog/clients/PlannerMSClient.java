@@ -17,7 +17,7 @@ public class PlannerMSClient {
 
     public Mono<Boolean> verifyAvailability(String date, String time, UUID restaurantId) {
         // Regresa un valor
-        return Mono.fromCallable(() -> UNAVAILABLE_RESTAURANT_ID.equals(restaurantId.toString()))
+        return Mono.fromCallable(() -> !UNAVAILABLE_RESTAURANT_ID.equals(restaurantId.toString()))
                 .delayElement(this.getRandomDuration())
                 .doOnNext(reservation -> logger.info("Checking availability for restaurant: " + restaurantId.toString()));
     }
